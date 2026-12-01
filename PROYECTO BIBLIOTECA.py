@@ -2,6 +2,7 @@ Biblioteca=[]
 print("-----Bienvenido a la Biblioteca-----")
 print("------MÉNU------")
 op=0
+#CODIGO DE MENÚ
 while op!=5:
     print("1. REGISTRAR")
     print("2. VER")
@@ -13,6 +14,7 @@ while op!=5:
         print("-----REGISTRAR-----")
         cantidad =int(input("¿Cuántos Libros deseas registrar? "))
         # REGISTRAR LIBROS
+        #USO DE DICCIONARIO
         for i in range(cantidad):
             print("Libro", i + 1)
             Libro= {
@@ -35,38 +37,53 @@ while op!=5:
          print("Cantidad:", Libro.get("Cantidad"))
          print("Prestamos:", Libro.get("Prestamos"))
     elif(op==3):
-       print("-----BUSCAR-----")
-       print("Los Libros Registrados son:")
-       for Libro in Biblioteca:
-            print("Título:", Libro.get("Título"))
-       LibrosBuscar=input("¿Qué Libro Deseas Buscar?: ")
-       for Libro in Biblioteca:
-            if Libro.get("Título")==LibrosBuscar:
-                Encontrado=True
-                print("Libro Encontrado")
-                print("Aparece",LibrosBuscar)
-            else:
-               Encontrado==False
-       
-    elif (op==4):
-        print("-----MODIFICAR REGISTRO-----")
-        Modificar=input("¿Qué Libro Deceas Modificar?:")
+        print("-----BUSCAR-----")
+        print("Los Libros Registrados son:")
 
-        Encontrado=False
+        for Libro in Biblioteca:
+            print("Título:", Libro.get("Título"))
+
+        LibrosBuscar = input("¿Qué Libro Deseas Buscar?: ")
+
+        Encontrado = False
+
+        for Libro in Biblioteca:
+            if Libro.get("Título") == LibrosBuscar:
+                Encontrado = True
+                print("Libro Encontrado")
+                print("Aparece:", LibrosBuscar)
+        if Encontrado == False:
+            print("No se Encontró el Libro")
+    elif op == 4:
+        print("-----MODIFICAR REGISTRO-----")
+        Modificar = input("¿Qué Libro Deseas Modificar?: ")
+
+        Encontrado = False
 
         for libro in Biblioteca:
-            if libro["Título"]==Modificar:
-             Nuevo=input("Escribe el Nuevo Título")
-             Libro["Título"]=Nuevo
-             Encontrar=True
-             print("Libro Modificado Correctamente")
-             if Encontrado==False:
-                print("No se Encontro Libro")
-                
-        Eliminar=input("¿Qué Libro Deceas Eliminar")
-        if Biblioteca.remove(Eliminar):
-           print("Se a Eliminado el Libro")
-        else:
-           print("No se Borro Ningun Libro")
+            if libro["Título"] == Modificar:
+                Encontrado = True
+
+                Nuevo = input("Escribe el Nuevo Título: ")
+                libro["Título"] = Nuevo
+
+                print("Libro Modificado Correctamente")
+
+        if Encontrado == False:
+            print("No se Encontró el Libro")
+
+        Eliminar = input("¿Qué Libro Deseas Eliminar?: ")
+
+        Encontrado = False
+
+        for libro in Biblioteca:
+            if libro["Título"] == Eliminar:
+                Biblioteca.remove(libro)
+                Encontrado = True
+                print("Se ha Eliminado el Libro")
+                break
+
+        if Encontrado == False:
+            print("No se Borró Ningún Libro")
     elif (op==5):
-       print("Saliendo")
+       print("-----GRASIAS POR UTILIZAR BIBLIOTECA-----")
